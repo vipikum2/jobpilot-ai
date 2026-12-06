@@ -1,0 +1,37 @@
+{
+  "headline": "QA Lead | Senior QA Automation Engineer | AI Quality Engineering",
+  "years_experience": "15+",
+  "seniority": "Senior / Lead / Architect track",
+  "skills": [
+    "Cypress", "JavaScript", "Python", "PyTest", "Appium", "Selenium",
+    "REST API testing", "gRPC", "TL1", "CLI automation", "Netconf",
+    "OTN", "ROADM", "DWDM", "TCP/IP", "Switching and Routing",
+    "SS7", "SIGTRAN", "GTPv2", "Diameter AAA", "H.248/Megaco",
+    "SDP", "RTP/RTCP", "TCL", "GitHub Actions", "Jenkins",
+    "LiteLLM", "Agentic AI", "MCP", "Self-healing automation"
+  ],
+  "domains": ["Telecom", "Networking", "Crypto", "Fintech", "Blockchain", "AI Quality Engineering"],
+  "roles": ["Senior SDET", "QA Lead", "QA Automation Architect", "AI Quality Engineer", "Telecom QA Lead"],
+  "experience_highlights": [
+    "Binance: Web and iOS automation, Cypress/JavaScript, Python/PyTest API automation, AI-assisted self-healing and CI/CD",
+    "BlockFi: Web, mobile and REST API automation frameworks using Cypress, Mocha and Appium",
+    "Ciena: Python/PyTest automation for REST, gRPC, TL1 and CLI northbound interfaces; 6500 OTN platform, ROADM and DWDM",
+    "Cisco: 4G EPC bearer testing, PGW/SGW, GTPv2, Diameter AAA and Wireshark/Tcpdump debugging",
+    "Aricent: SS7, SIGTRAN, switching/routing, H.248/Megaco and VoIP protocol testing"
+  ],
+  "achievements": [
+    "Led and mentored QA teams of 6–10 engineers",
+    "Built automation frameworks from scratch",
+    "Resume reports 40% reduction in test maintenance through an AI-assisted QA pipeline"
+  ],
+  "preferences_to_configure_per_user": {
+    "job_families": ["Senior SDET", "QA Lead", "AI Quality Engineering", "Automation Architect"],
+    "geography": "Worldwide",
+    "remote": true,
+    "relocation": true,
+    "sponsorship": true,
+    "minimum_compensation_usd_annual": 85000,
+    "employment_types": ["Permanent", "Contract"]
+  },
+  "note": "Development fixture derived from the uploaded resume and previously stated job-search preferences. It is not automatically inserted into any tenant account."
+}

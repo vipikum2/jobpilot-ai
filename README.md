@@ -97,7 +97,7 @@ The dashboard's **Discover live jobs & match** action calls `POST /api/v1/jobs/d
 - **Remote OK** (`https://remoteok.com/api`): remote listings. JobPilot keeps the original Remote OK URL and displays `Source: Remote OK` beside each listing, as its feed terms request.
 - **Arbeitnow** (`https://www.arbeitnow.com/api/job-board-api`): regional and remote listings. JobPilot keeps the original listing URL and identifies Arbeitnow as the source.
 
-The adapters filter for QA, SDET, software testing, test automation, quality engineering and related titles/tags. They normalize fields, retain source IDs, and upsert by `(source, source_job_id)` so repeated discovery runs do not create duplicate records. A source failure is reported separately and does not prevent results from another source being stored.
+The adapters ingest broad technology and engineering listings (software, data, platform, cloud, security, QA and related roles) and skip clearly non-technical listings. Which ingested jobs match a candidate is decided per resume by the matching service, using the resume's roles, skills and keywords, so a developer resume is no longer limited to a QA-only job pool. They normalize fields, retain source IDs, and upsert by `(source, source_job_id)` so repeated discovery runs do not create duplicate records. A source failure is reported separately and does not prevent results from another source being stored.
 
 ### Run discovery
 

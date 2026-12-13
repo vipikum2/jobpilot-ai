@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from app.models.entities import Job, Resume, JobMatch
 from app.models.preferences import JobSearchPreference, SearchRun
 from app.services.job_sources import discover_from_sources
-from app.services.matching import score_job
+from app.services.matching import score_job, should_keep_match
 from app.services.preferences import job_matches_preferences, next_run
 
 
@@ -39,6 +39,8 @@ def perform_user_search(db, user_id: int, trigger: str = "manual"):
                 if not job_matches_preferences(job, pref):
                     continue
                 result = score_job(resume.profile, {"title": job.title, "description": job.description, "remote_type": job.remote_type, "salary_text": job.salary_text}, {"seniority_levels": pref.seniority_levels})
+                if not should_keep_match(resume.profile, result):
+                    continue
                 db.add(JobMatch(user_id=user_id, job_id=job.id, resume_id=resume.id, score=result["score"], breakdown=result["breakdown"], explanation=result["explanation"]))
                 matched_count += 1
         now = datetime.now(timezone.utc)

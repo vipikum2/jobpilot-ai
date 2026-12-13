@@ -16,11 +16,26 @@ import httpx
 
 USER_AGENT = "JobPilotAI/0.2 (personal job discovery; contact: admin@localhost)"
 
-QA_TITLE_TERMS = (
-    "quality assurance", "quality engineer", "quality engineering",
-    "test automation", "automation test", "automation engineer",
-    "test engineer", "software tester", "software testing", "test architect",
-    "sdet", "qa", "testing engineer", "ai quality", "ai test",
+# Job discovery ingests broad technology roles. Which of them actually match a
+# candidate is decided per resume by the matching service, not by a fixed role
+# filter here.
+TECH_TITLE_TERMS = (
+    "software", "developer", "engineer", "engineering", "programmer",
+    "architect", "devops", "sre", "site reliability", "platform", "backend",
+    "back-end", "frontend", "front-end", "full stack", "full-stack",
+    "fullstack", "mobile", "android", "ios", "cloud", "security", "data",
+    "database", "analyst", "scientist", "administrator", "network", "systems",
+    "integration", "api", "web", "qa", "quality assurance", "quality engineer",
+    "quality engineering", "test", "tester", "sdet", "automation", "embedded",
+    "firmware", "machine learning", "artificial intelligence", "tech lead",
+    "technical lead", "product manager", "product owner", "ux", "ui designer",
+)
+
+DESCRIPTION_TECH_SIGNALS = (
+    "software development", "software engineering", "api", "cloud", "database",
+    "python", "java", "javascript", "typescript", "react", "node", "docker",
+    "kubernetes", "aws", "machine learning", "devops", "security",
+    "test automation", "quality assurance", "data pipeline",
 )
 
 
@@ -31,18 +46,20 @@ def _plain_text(value: Any) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
+def _has_term(haystack: str, term: str) -> bool:
+    if len(term) <= 4 and " " not in term:
+        return re.search(rf"\b{re.escape(term)}\b", haystack) is not None
+    return term in haystack
+
+
 def _is_relevant(title: str, description: str, tags: list[str] | None = None) -> bool:
     haystack = f"{title} {' '.join(tags or [])}".lower()
-    if any(term in haystack for term in QA_TITLE_TERMS if term != "qa"):
-        return True
-    if re.search(r"\bqa\b", haystack):
+    if any(_has_term(haystack, term) for term in TECH_TITLE_TERMS):
         return True
     # Some feeds use generic titles; accept these only when the description
-    # contains several QA/automation-specific terms.
+    # contains several technology signals.
     desc = description.lower()
-    signals = ("test automation", "quality assurance", "cypress", "playwright",
-               "selenium", "test framework", "software testing", "sdet")
-    return sum(signal in desc for signal in signals) >= 2
+    return sum(signal in desc for signal in DESCRIPTION_TECH_SIGNALS) >= 2
 
 
 def _eligibility(text: str) -> str:

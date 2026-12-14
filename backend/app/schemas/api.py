@@ -74,3 +74,15 @@ class DraftUpdate(BaseModel):
     cover_letter: str = Field(min_length=1)
     tailored_resume: str = Field(default="")
     application_checklist: dict[str, bool] = Field(default_factory=dict)
+
+
+class ProfileUpdate(BaseModel):
+    headline: str = Field(default="", max_length=200)
+    seniority: str | None = Field(default=None, max_length=60)
+    years_experience: int | None = Field(default=None, ge=0, le=60)
+    summary: str = Field(default="", max_length=4000)
+    skills: list[str] = Field(default_factory=list, max_length=100)
+    domains: list[str] = Field(default_factory=list, max_length=50)
+    roles: list[str] = Field(default_factory=list, max_length=20)
+    locations: list[str] = Field(default_factory=list, max_length=50)
+    achievements: list[str] = Field(default_factory=list, max_length=50)

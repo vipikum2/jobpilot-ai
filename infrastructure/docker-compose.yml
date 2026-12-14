@@ -5,7 +5,7 @@ services:
       POSTGRES_DB: jobpilot
       POSTGRES_USER: jobpilot
       POSTGRES_PASSWORD: jobpilot_dev_only
-    ports: ["5432:5432"]
+    ports: ["8001:5432"]
     volumes: ["jobpilot_db:/var/lib/postgresql/data"]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U jobpilot -d jobpilot"]
@@ -25,6 +25,9 @@ services:
       LITELLM_API_KEY: ${LITELLM_API_KEY:-}
       LITELLM_API_BASE: ${LITELLM_API_BASE:-}
       LITELLM_TIMEOUT_SECONDS: ${LITELLM_TIMEOUT_SECONDS:-120}
+      WATCHFILES_FORCE_POLLING: "true"
+    volumes:
+      - ../backend/app:/app/app
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports: ["8000:8000"]
@@ -35,7 +38,12 @@ services:
     build: ../frontend
     environment:
       VITE_API_URL: http://localhost:8000/api/v1
+      CHOKIDAR_USEPOLLING: "true"
+    volumes:
+      - ../frontend:/app
+      - web_node_modules:/app/node_modules
     ports: ["5173:5173"]
     depends_on: [api]
 volumes:
   jobpilot_db:
+  web_node_modules:
